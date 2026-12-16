@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Lean Health Check">Lean Health Check</title>
+  <script src="scripts/preferences.js"></script>
+  <link rel="stylesheet" href="styles/shared.css">
+  <link rel="stylesheet" href="styles/lean-health-check.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-lockup" href="index.html"><img class="brand-mark" src="logo-mark.svg" alt=""><span>Agile Health Check</span></a>
+      <div class="header-controls">
+        <div class="language-switch" role="group" aria-label="Język strony" data-en-aria-label="Page language">
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Włącz ciemny motyw" title="Włącz ciemny motyw">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="survey-view">
+    <div class="eyebrow" data-en="Team survey · Lean">Ankieta zespołowa · Lean</div>
+    <h1>Lean Health Check</h1>
+    <p class="intro" data-en="Assess how your team delivers value, solves problems, and improves its work. Answer with the last three months in mind.">Przyjrzyj się temu, jak Twój zespół dostarcza wartość, rozwiązuje problemy i usprawnia swoją pracę. Odpowiadaj w odniesieniu do ostatnich trzech miesięcy.</p>
+    <div class="survey-duration">
+      <span class="survey-duration__icon" aria-hidden="true"><svg class="survey-duration__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div>
+        <strong class="survey-duration__title" data-en="Estimated time: about 2–3 minutes">Szacowany czas: około 2–3 minuty</strong>
+        <span class="survey-duration__description" data-en="The demo includes 5 statements and one optional open-ended question.">W wersji demonstracyjnej czeka na Ciebie 5 stwierdzeń oraz jedno opcjonalne pytanie otwarte.</span>
+      </div>
+    </div>
+    <p class="role" id="selected-role" hidden></p>
+    <div class="info-notice"><strong data-en="You don't have to answer everything.">Nie musisz odpowiadać na wszystko.</strong> <span data-en="You can skip any statements and go straight to the summary. The open question is optional. Responses stay on this page: they are not sent or saved and disappear after refreshing or leaving the page, including after changing your role.">Możesz pominąć dowolne stwierdzenia i od razu przejść do podsumowania. Pytanie otwarte jest opcjonalne. Odpowiedzi pozostają na tej stronie: nie są wysyłane ani zapisywane i znikają po odświeżeniu lub opuszczeniu strony, również po zmianie roli.</span></div>
+    <p class="footer-note" data-en="The demonstration includes one example area and an open-ended question.">W wersji demonstracyjnej dostępny jest jeden przykładowy obszar oraz pytanie otwarte.</p>
+    <div class="progress-card">
+      <div class="progress-details">
+        <div class="progress-heading"><label for="progress" data-en="Survey progress">Postęp ankiety</label><span id="progress-text">0 z 5 odpowiedzi</span></div>
+        <progress id="progress" value="0" max="5">0 z 5</progress>
+      </div>
+    </div>
+    <div class="layout">
+      <nav aria-label="Nawigacja po ankiecie" data-en-aria-label="Survey navigation"><h2 data-en="In this survey">W tej ankiecie</h2><div id="navigation"></div></nav>
+      <form id="survey">
+        <noscript data-en="Enable JavaScript in your browser to display the questions.">Włącz JavaScript w przeglądarce, aby wyświetlić pytania.</noscript>
+        <button type="submit" class="button" id="finish" hidden data-en="View summary">Zobacz podsumowanie</button>
+      </form>
+    </div>
+    </div>
+    <div id="results-view" hidden>
+      <div class="eyebrow" data-en="Lean Health Check · demonstration version">Lean Health Check · wersja demonstracyjna</div>
+      <h1 id="results-title" tabindex="-1" data-en="Summary">Podsumowanie</h1>
+      <div class="demo-notice"><strong data-en="Fictional data.">Dane fikcyjne.</strong> <span data-en="The results represent an example group of 50 people. Your responses are not sent and do not affect these results.">Wyniki przedstawiają przykładową grupę 50 osób. Twoje odpowiedzi nie są wysyłane i nie wpływają na te wyniki.</span></div>
+      <p class="warning-notice" data-en="Your responses will be lost after refreshing or leaving the page.">Po odświeżeniu lub opuszczeniu strony Twoje odpowiedzi zostaną utracone.</p>
+      <section class="section">
+        <h2 data-en="Your responses">Twoje odpowiedzi</h2>
+        <p class="section-description" data-en='Visible only in this page session. Skipped statements are marked "No response".'>Widoczne tylko w tej sesji strony. Pominięte stwierdzenia oznaczono jako „Brak odpowiedzi”.</p>
+        <div id="personal-results"></div>
+      </section>
+      <h2 class="results-group-title" data-en="Example team results">Przykładowe wyniki zespołu</h2>
+      <div class="stats">
+        <div class="stat"><strong>50</strong><span data-en="participants">uczestników</span></div>
+        <div class="stat"><strong>2</strong><span data-en="Product Owners">Product Ownerów</span></div>
+        <div class="stat"><strong>48</strong><span data-en="Developers">Developerów</span></div>
+      </div>
+      <section class="section">
+        <h2 data-en="Area results">Wyniki obszarów</h2>
+        <p class="section-description" data-en="The result shows what percentage of responses to statements in this area express agreement. Responses of &quot;don't know / not applicable&quot; are not counted.">Wynik pokazuje, jaki procent odpowiedzi na stwierdzenia w danym obszarze wyraża zgodę. Odpowiedzi „nie wiem / nie dotyczy” nie są liczone.</p>
+        <p class="section-description" data-en="The demo shows four example areas.">W wersji demonstracyjnej pokazano 4 przykładowe obszary.</p>
+        <div id="area-results"></div>
+      </section>
+      <section class="section">
+        <h2 data-en="Areas to discuss">Obszary do omówienia</h2>
+        <div class="insights">
+          <div class="insight">
+            <img src="opportunities-illustration.png" alt="" width="112" height="112">
+            <h3 data-en="Worth examining more closely">Warto przyjrzeć się bliżej</h3>
+            <ul id="opportunities"></ul>
+          </div>
+          <div class="insight">
+            <img src="strengths-illustration.png" alt="" width="112" height="112">
+            <h3 data-en="Strengths">Mocniejsze strony</h3>
+            <ul id="strengths"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <h2 data-en="Response details">Szczegóły odpowiedzi</h2>
+        <p class="section-description" data-en="The numbers show the distribution of 50 people's answers for each statement. Results are not split by role because there are only two Product Owners.">Liczby pokazują rozkład odpowiedzi 50 osób na każde stwierdzenie. Wyników nie dzielimy według ról ze względu na małą liczbę Product Ownerów.</p>
+        <p class="section-description" data-en="The demo shows details for two example areas.">W wersji demonstracyjnej pokazano szczegóły dla 2 przykładowych obszarów.</p>
+        <div id="details-results"></div>
+      </section>
+      <div class="summary-actions">
+        <p class="summary-actions__notice" data-en="After finishing, your responses will no longer be available.">Po zakończeniu Twoje odpowiedzi nie będą już dostępne.</p>
+        <div class="summary-actions__buttons">
+          <button type="button" class="button summary-actions__button summary-actions__button--secondary" id="back-to-survey" data-en="Back to survey">Wróć do ankiety</button>
+          <button type="button" class="button summary-actions__button" id="complete-survey" data-en="Finish survey →">Zakończ ankietę →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><span data-en="Author: Adam Cygan">Autor: Adam Cygan</span><br><a href="prywatnosc.html" target="_blank" rel="noopener" aria-label="Prywatność (nowa karta)" data-en-aria-label="Privacy (new tab)" data-en="Privacy">Prywatność</a></footer>
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/lean-health-check.js"></script>
+</body>
+</html>

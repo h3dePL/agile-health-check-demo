@@ -1,0 +1,11 @@
+main { max-width: 860px; }
+.privacy-content { display: block; min-height: 0; margin-top: 20px; }
+.privacy-content h2 { margin: 24px 0 6px; font-size: 17px; }
+.privacy-content h2:first-child { margin-top: 0; }
+.privacy-content p { max-width: 70ch; margin: 0; font-size: 15px; }
+.privacy-content p + p { margin-top: 12px; }
+.privacy-content a { color: #2457d6; }
+[data-theme="dark"] .privacy-content a { color: #b6cbff; }
+@media (max-width: 400px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; }
+}
