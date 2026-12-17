@@ -262,6 +262,7 @@ function element(tag, text, className) {
 }
 
 function renderDemo() {
+  const areaResults = document.querySelector("#area-results");
   const comparisonCards = document.querySelector("#comparison-results");
   const detailsResults = document.querySelector("#details-results");
   const sorted = [...demoResults].sort((a, b) => a.percent - b.percent);
@@ -284,6 +285,19 @@ function renderDemo() {
     const previousLabel = element("span", `Poprzednia ankieta · ${previousSurveyYear}:`);
     previousLabel.dataset.en = `Previous survey · ${previousSurveyYear}:`;
     previous.append(previousLabel, element("strong", `${previousPercent}%`));
+    const totalResponses = result.counts.reduce((sum, count) => sum + count, 0);
+    const unknownResponses = element("p", `Nie wiem / nie dotyczy: ${result.counts[4]} z ${totalResponses} odpowiedzi`, "result-note");
+    unknownResponses.dataset.en = `Don't know / not applicable: ${result.counts[4]} of ${totalResponses} responses`;
+    const row = element("div", undefined, "result-row");
+    const areaLabel = element("span", result.title);
+    areaLabel.dataset.en = englishTitle;
+    const bar = element("div", undefined, "result-bar");
+    bar.setAttribute("aria-hidden", "true");
+    const fill = element("span");
+    fill.style.width = `${result.percent}%`;
+    bar.append(fill);
+    row.append(areaLabel, bar, element("strong", `${result.percent}%`));
+    areaResults.append(row, unknownResponses);
     card.append(heading);
     if (result.relativeChange > 0 && result.relativeChange === largestImprovement) {
       const highlight = element("p", "Największa poprawa", "comparison-card__highlight");
