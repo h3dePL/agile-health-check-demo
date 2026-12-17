@@ -139,7 +139,6 @@ summary { padding: 16px 0; cursor: pointer; font-weight: 600; }
 [data-theme="dark"] textarea { background: #111a29; color: #e8edf7; }
 [data-theme="dark"] progress::-webkit-progress-bar { background: #35445a; }
 [data-theme="dark"] .result-bar { background: #35445a; }
-[data-theme="dark"] .result-bar span { background: #7295ff; }
 [data-theme="dark"] .comparison-card { background: #222e41; border-color: #35445a; }
 [data-theme="dark"] .comparison-card__label, [data-theme="dark"] .comparison-card__change, [data-theme="dark"] .comparison-card__highlight { color: #c1ccdc; }
 [data-theme="dark"] .comparison-card__change { border-color: #43536b; }
