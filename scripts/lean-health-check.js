@@ -240,6 +240,19 @@ const demoResults = demoBases.map((base, sectionIndex) => {
   const valid = counts.slice(0, 4).reduce((sum, count) => sum + count, 0);
   return { sectionIndex, title: demoSections[sectionIndex].title, questions, counts, percent: Math.round((counts[2] + counts[3]) / valid * 100) };
 });
+const previousDemoPercents = [78, 70, 81, 64];
+const currentSurveyYear = 2026;
+const previousSurveyYear = 2025;
+const comparisonData = demoResults.map(result => {
+  const previousPercent = previousDemoPercents[result.sectionIndex];
+  return {
+    ...result,
+    previousPercent,
+    relativeChange: (result.percent - previousPercent) / previousPercent * 100
+  };
+});
+const largestImprovement = Math.max(...comparisonData.map(result => result.relativeChange));
+const largestDecline = Math.min(...comparisonData.map(result => result.relativeChange));
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -249,18 +262,41 @@ function element(tag, text, className) {
 }
 
 function renderDemo() {
-  const areaResults = document.querySelector("#area-results");
+  const comparisonCards = document.querySelector("#comparison-results");
   const detailsResults = document.querySelector("#details-results");
   const sorted = [...demoResults].sort((a, b) => a.percent - b.percent);
-  demoResults.forEach(result => {
-    const row = element("div", undefined, "result-row");
-    const bar = element("div", undefined, "result-bar");
-    bar.setAttribute("aria-hidden", "true");
-    const fill = element("span");
-    fill.style.width = `${result.percent}%`;
-    bar.append(fill);
-    row.append(element("span", result.title), bar, element("strong", `${result.percent}%`));
-    areaResults.append(row, element("p", `Nie wiem / nie dotyczy: ${result.counts[4]} z 250 odpowiedzi`, "result-note"));
+  comparisonData.forEach(result => {
+    const previousPercent = result.previousPercent;
+    const relativeChange = Math.round(result.relativeChange);
+    const englishTitle = enDemoSections[result.sectionIndex].title;
+    const card = element("article", undefined, "comparison-card");
+    const heading = element("h3", result.title);
+    heading.dataset.en = englishTitle;
+    const main = element("div", undefined, "comparison-card__main");
+    const current = element("div", undefined, "comparison-card__current");
+    const currentLabel = element("span", `Aktualna ankieta · ${currentSurveyYear}`);
+    currentLabel.dataset.en = `Current survey · ${currentSurveyYear}`;
+    current.append(currentLabel, element("strong", `${result.percent}%`));
+    const change = element("span", `${relativeChange > 0 ? "+" : ""}${relativeChange}%`, "comparison-change");
+    const trend = element("div", undefined, "comparison-card__trend");
+    trend.append(change);
+    const previous = element("p", undefined, "comparison-card__previous");
+    const previousLabel = element("span", `Poprzednia ankieta · ${previousSurveyYear}:`);
+    previousLabel.dataset.en = `Previous survey · ${previousSurveyYear}:`;
+    previous.append(previousLabel, element("strong", `${previousPercent}%`));
+    card.append(heading);
+    if (result.relativeChange > 0 && result.relativeChange === largestImprovement) {
+      const highlight = element("p", "Największa poprawa", "comparison-card__highlight");
+      highlight.dataset.en = "Largest improvement";
+      trend.append(highlight);
+    } else if (result.relativeChange < 0 && result.relativeChange === largestDecline) {
+      const highlight = element("p", "Największy spadek", "comparison-card__highlight");
+      highlight.dataset.en = "Largest decline";
+      trend.append(highlight);
+    }
+    main.append(current, trend);
+    card.append(main, previous);
+    comparisonCards.append(card);
 
     if (demoSections[result.sectionIndex].questions.length) {
       const details = element("details");
