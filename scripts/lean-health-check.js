@@ -248,7 +248,7 @@ const comparisonData = demoResults.map(result => {
   return {
     ...result,
     previousPercent,
-    relativeChange: (result.percent - previousPercent) / previousPercent * 100
+    relativeChange: Math.round((result.percent - previousPercent) / previousPercent * 100)
   };
 });
 const largestImprovement = Math.max(...comparisonData.map(result => result.relativeChange));
@@ -268,7 +268,7 @@ function renderDemo() {
   const sorted = [...demoResults].sort((a, b) => a.percent - b.percent);
   comparisonData.forEach(result => {
     const previousPercent = result.previousPercent;
-    const relativeChange = Math.round(result.relativeChange);
+    const relativeChange = result.relativeChange;
     const englishTitle = enDemoSections[result.sectionIndex].title;
     const card = element("article", undefined, "comparison-card");
     const heading = element("h3", result.title);
@@ -278,7 +278,7 @@ function renderDemo() {
     const currentLabel = element("span", `Aktualna ankieta · ${currentSurveyYear}`);
     currentLabel.dataset.en = `Current survey · ${currentSurveyYear}`;
     current.append(currentLabel, element("strong", `${result.percent}%`));
-    const change = element("span", `${relativeChange > 0 ? "+" : ""}${relativeChange}%`, "comparison-change");
+    const change = element("span", `${relativeChange > 0 ? "+" : ""}${relativeChange}%`, "comparison-card__change");
     const trend = element("div", undefined, "comparison-card__trend");
     trend.append(change);
     const previous = element("p", undefined, "comparison-card__previous");
@@ -300,12 +300,12 @@ function renderDemo() {
     areaResults.append(row, unknownResponses);
     card.append(heading);
     if (result.relativeChange > 0 && result.relativeChange === largestImprovement) {
-      const highlight = element("p", "Największa poprawa", "comparison-card__highlight");
-      highlight.dataset.en = "Largest improvement";
+      const highlight = element("p", "Największy wzrost wyniku", "comparison-card__highlight");
+      highlight.dataset.en = "Largest increase in score";
       trend.append(highlight);
     } else if (result.relativeChange < 0 && result.relativeChange === largestDecline) {
-      const highlight = element("p", "Największy spadek", "comparison-card__highlight");
-      highlight.dataset.en = "Largest decline";
+      const highlight = element("p", "Największy spadek wyniku", "comparison-card__highlight");
+      highlight.dataset.en = "Largest decrease in score";
       trend.append(highlight);
     }
     main.append(current, trend);
