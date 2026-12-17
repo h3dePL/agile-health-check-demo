@@ -276,8 +276,18 @@ function renderDemo() {
       detailsResults.append(details);
     }
   });
-  [...sorted].reverse().slice(0, 2).forEach(result => document.querySelector("#strengths").append(element("li", `${result.title} - ${result.percent}% pozytywnych odpowiedzi.`)));
-  sorted.slice(0, 2).forEach(result => document.querySelector("#opportunities").append(element("li", `${result.title} - ${result.percent}% pozytywnych odpowiedzi.`)));
+  [...sorted].reverse().slice(0, 2).forEach(result => {
+    const item = element("li", `Co z praktyk w obszarze ${result.title} warto zachować lub przetestować w innym kontekście?`);
+    item.dataset.en = `Which practices from ${enDemoSections[result.sectionIndex].title} should we keep or try in a different context?`;
+    document.querySelector("#strengths").append(item);
+  });
+  sorted.slice(0, 2).forEach(result => {
+    const area = result.title.toLocaleLowerCase("pl");
+    const englishArea = enDemoSections[result.sectionIndex].title.toLocaleLowerCase("en");
+    const item = element("li", `Co w naszym sposobie pracy lub otoczeniu wpływa na ${area}?`);
+    item.dataset.en = `How do our ways of working and our environment affect ${englishArea}?`;
+    document.querySelector("#opportunities").append(item);
+  });
 }
 renderDemo();
 
