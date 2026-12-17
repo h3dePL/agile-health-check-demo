@@ -273,18 +273,33 @@ function renderDemo() {
     const card = element("article", undefined, "comparison-card");
     const heading = element("h3", result.title);
     heading.dataset.en = englishTitle;
-    const main = element("div", undefined, "comparison-card__main");
-    const current = element("div", undefined, "comparison-card__current");
-    const currentLabel = element("span", `Aktualna ankieta · ${currentSurveyYear}`);
+    const header = element("div", undefined, "comparison-card__header");
+    header.append(heading);
+    if (relativeChange > 0 && relativeChange === largestImprovement) {
+      const highlight = element("p", "Największy wzrost wyniku", "comparison-card__highlight");
+      highlight.dataset.en = "Largest increase in score";
+      header.append(highlight);
+    } else if (relativeChange < 0 && relativeChange === largestDecline) {
+      const highlight = element("p", "Największy spadek wyniku", "comparison-card__highlight");
+      highlight.dataset.en = "Largest decrease in score";
+      header.append(highlight);
+    }
+    const values = element("div", undefined, "comparison-card__values");
+    const previous = element("div", undefined, "comparison-card__result");
+    const previousLabel = element("span", `Poprzednia ankieta · ${previousSurveyYear}`, "comparison-card__label");
+    previousLabel.dataset.en = `Previous survey · ${previousSurveyYear}`;
+    previous.append(previousLabel, element("strong", `${previousPercent}%`, "comparison-card__value"));
+    const current = element("div", undefined, "comparison-card__result comparison-card__result--current");
+    const currentLabel = element("span", `Aktualna ankieta · ${currentSurveyYear}`, "comparison-card__label");
     currentLabel.dataset.en = `Current survey · ${currentSurveyYear}`;
-    current.append(currentLabel, element("strong", `${result.percent}%`));
-    const change = element("span", `${relativeChange > 0 ? "+" : ""}${relativeChange}%`, "comparison-card__change");
-    const trend = element("div", undefined, "comparison-card__trend");
-    trend.append(change);
-    const previous = element("p", undefined, "comparison-card__previous");
-    const previousLabel = element("span", `Poprzednia ankieta · ${previousSurveyYear}:`);
-    previousLabel.dataset.en = `Previous survey · ${previousSurveyYear}:`;
-    previous.append(previousLabel, element("strong", `${previousPercent}%`));
+    current.append(currentLabel, element("strong", `${result.percent}%`, "comparison-card__value comparison-card__value--current"));
+    values.append(previous, current);
+    const timeline = element("div", undefined, "comparison-card__timeline");
+    timeline.setAttribute("aria-hidden", "true");
+    timeline.append(element("span", undefined, "comparison-card__timeline-line"));
+    const changeText = `${relativeChange > 0 ? "+" : ""}${relativeChange}%`;
+    const change = element("p", `Zmiana względem poprzedniego wyniku: ${changeText}`, "comparison-card__change");
+    change.dataset.en = `Change relative to the previous result: ${changeText}`;
     const totalResponses = result.counts.reduce((sum, count) => sum + count, 0);
     const unknownResponses = element("p", `Nie wiem / nie dotyczy: ${result.counts[4]} z ${totalResponses} odpowiedzi`, "result-note");
     unknownResponses.dataset.en = `Don't know / not applicable: ${result.counts[4]} of ${totalResponses} responses`;
@@ -298,18 +313,7 @@ function renderDemo() {
     bar.append(fill);
     row.append(areaLabel, bar, element("strong", `${result.percent}%`));
     areaResults.append(row, unknownResponses);
-    card.append(heading);
-    if (result.relativeChange > 0 && result.relativeChange === largestImprovement) {
-      const highlight = element("p", "Największy wzrost wyniku", "comparison-card__highlight");
-      highlight.dataset.en = "Largest increase in score";
-      trend.append(highlight);
-    } else if (result.relativeChange < 0 && result.relativeChange === largestDecline) {
-      const highlight = element("p", "Największy spadek wyniku", "comparison-card__highlight");
-      highlight.dataset.en = "Largest decrease in score";
-      trend.append(highlight);
-    }
-    main.append(current, trend);
-    card.append(main, previous);
+    card.append(header, values, timeline, change);
     comparisonCards.append(card);
 
     if (demoSections[result.sectionIndex].questions.length) {
