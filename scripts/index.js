@@ -1,7 +1,8 @@
 if (document.documentElement.lang === 'en') {
-  document.querySelector('.welcome').setAttribute('aria-label', 'View demo');
   document.querySelector('.welcome-description').textContent = 'Helps teams and managers discuss what works well and what could be improved.';
-  document.querySelector('.enter-label').textContent = 'View demo';
+  document.querySelector('.app-label').textContent = 'Open the app';
+  document.querySelector('.demo-label').textContent = 'View demo';
+  document.querySelector('.status-label').textContent = 'Production version available at';
 }
 
 const markArea = document.querySelector('.mark-area');

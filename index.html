@@ -10,14 +10,22 @@
 </head>
 <body>
   <main>
-    <a class="welcome" href="ankiety.html" aria-label="Zobacz demo">
+    <section class="welcome" aria-labelledby="welcome-title">
       <div class="welcome-brand">
         <span class="mark-area"><span class="mark-motion"><span class="mark-spin"><img class="welcome-mark" src="logo-mark.svg" alt=""></span></span></span>
-        <h1>Agile Health Check</h1>
+        <h1 id="welcome-title">Agile Health Check</h1>
         <p class="welcome-description">Pomaga zespołom i menedżerom rozmawiać o tym, co działa dobrze, a co można poprawić.</p>
+        <div class="welcome-actions">
+          <a class="enter enter-primary" href="https://agilehealthcheck.app" target="_blank" rel="noopener noreferrer">
+            <span class="app-label">Uruchom aplikację</span> <span class="enter-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="enter enter-demo" href="ankiety.html">
+            <span class="demo-label">Zobacz demo</span> <span class="enter-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="production-status"><span class="status-dot" aria-hidden="true"></span><span class="status-label">Wersja produkcyjna dostępna pod</span> <a href="https://agilehealthcheck.app" target="_blank" rel="noopener noreferrer">agilehealthcheck.app</a></p>
       </div>
-      <span class="enter"><span class="enter-label">Zobacz demo</span> <span class="enter-arrow" aria-hidden="true">→</span></span>
-    </a>
+    </section>
   </main>
   <script src="scripts/index.js"></script>
 </body>
