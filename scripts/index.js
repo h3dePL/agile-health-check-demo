@@ -4,6 +4,10 @@ if (document.documentElement.lang === 'en') {
   document.querySelector('.demo-label').textContent = 'View demo';
   document.querySelector('.status-label').textContent = 'Production version available at';
 }
+document.querySelectorAll('[data-en]').forEach(element => {
+  if (element.dataset.pl === undefined) element.dataset.pl = element.textContent;
+  element.textContent = document.documentElement.lang === 'en' ? element.dataset.en : element.dataset.pl;
+});
 
 const markArea = document.querySelector('.mark-area');
 const markMotion = document.querySelector('.mark-motion');
